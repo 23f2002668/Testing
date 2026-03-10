@@ -1,0 +1,30 @@
+# render.yaml
+services:
+  - type: web
+    name: agentforce-crm
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web_app:app
+    envVars:
+      - key: AZURE_FOUNDRY_ENDPOINT
+        sync: false
+      - key: AZURE_FOUNDRY_API_KEY
+        sync: false
+      - key: PLANNER_MODEL
+        value: Phi-4-reasoning
+      - key: RETRIEVER_MODEL
+        value: Phi-4-mini-instruct
+      - key: EXECUTOR_MODEL
+        value: Phi-4-mini-instruct
+      - key: SF_USERNAME
+        sync: false
+      - key: SF_PASSWORD
+        sync: false
+      - key: SF_SECURITY_TOKEN
+        sync: false
+      - key: SF_DOMAIN
+        value: test
+      - key: SF_CONSUMER_KEY
+        sync: false
+      - key: SF_CONSUMER_SECRET
+        sync: false
